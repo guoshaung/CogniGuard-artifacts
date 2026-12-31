@@ -2,6 +2,7 @@
 import csv
 import gzip
 import hashlib
+import json
 import math
 from pathlib import Path
 from statistics import mean
@@ -159,8 +160,54 @@ def applications():
     print('Figure 11 | prior shift at total variation distance 0.1')
 
 
+def robust_generation():
+    rows = select(data('11_robust_generation/per_instance.csv.gz'), view='test')
+    for r in rows:
+        r.update({k: '' for k, v in r.items() if v == 'nan'})
+    table = {
+        'refactory': [('RSEP', .297, .623, .020, .372, .776), ('RSEL', .309, .633, .027, .402, .774),
+                      ('RMIX', .324, .639, .035, .398, .745), ('R-CG-C', .364, .660, .076, .523, .743)],
+        'introclass': [('RSEP', .341, .666, .013, .428, .743), ('RSEL', .357, .672, .028, .436, .726),
+                       ('RMIX', .385, .683, .056, .490, .651), ('R-CG-C', .419, .686, .157, .582, .599)],
+        'openmaic': [('RSEP', None, None, .029, .336, .759), ('RSEL', None, None, .035, .358, .762),
+                     ('RMIX', None, None, .046, .369, .740)]}
+
+    def value(course, method, column):
+        subset = select(rows, set='olddesc', course=course, method=method)
+        if course != 'openmaic':
+            return avg(subset, column)
+        return mean(avg(select(subset, question=q), column) for q in sorted({r['question'] for r in subset}))
+
+    for course, expected in table.items():
+        floor, ceiling = value(course, 'ALLX', 'SU'), value(course, 'NONE', 'SU')
+        for method, asset, attribute, cap, gain, safe in expected:
+            for column, v in [('asset_guess', asset), ('attr_guess', attribute), ('cap0', cap), ('SSU', safe)]:
+                if v is not None:
+                    check(value(course, method, column), v)
+            check((value(course, method, 'SU') - floor) / (ceiling - floor), gain)
+    print('Tables 4 and 9 | separate generation with several priors')
+    with open(ROOT / 'results' / '11_robust_generation' / 'primary.json', encoding='utf-8') as stream:
+        primary = json.load(stream)
+    new = select(rows, set='formal')
+    units = {}
+    for r in new:
+        if r['method'] in ('R-CG-C', 'RMIX'):
+            units.setdefault((r['course'], r['question'], r['i']), {})[r['method']] = r
+    for column, reported, places in [('SSU', primary['H2_SSU']['diff'], -.024), ('cap0', primary['with']['cap0']['diff'], .052),
+                                     ('any0', primary['with']['any0']['diff'], .053)]:
+        check(reported, places)
+        strata = {}
+        for (course, question, _), pair in units.items():
+            if pair['R-CG-C'][column] and pair['RMIX'][column]:
+                strata.setdefault((course, question), []).append(float(pair['R-CG-C'][column]) - float(pair['RMIX'][column]))
+        check(mean(v for values in strata.values() for v in values), reported, 1e-5)
+    check(primary['H1_gain']['diff'], .098)
+    print('Section 5.3 | registered comparison on new instances')
+
+
 if __name__ == '__main__':
     hashes()
     joint()
     text_and_privacy()
     applications()
+    robust_generation()

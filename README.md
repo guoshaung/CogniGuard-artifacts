@@ -4,7 +4,7 @@
 
 When several recipients compare replies, they can infer facts that no single reply reveals. CogniGuard models both the recovery of a protected knowledge asset and inference about a personal attribute. It accounts for what recipients learn from full replies, degraded replies and refusals in a registered finite model.
 
-This repository contains research code, selected experimental outputs and offline checks for **manuscript V16.1**. The table numbers refer to that version. The release includes observations from simulations, paired measurements and aggregate evaluation results. No external service or model API key is needed for the included checks.
+This repository contains research code, selected experimental outputs and offline checks for **manuscript V16.2**. The table numbers refer to that version. The release includes observations from simulations, paired measurements and aggregate evaluation results. No external service or model API key is needed for the included checks.
 
 ## Verify the reported results
 
@@ -42,6 +42,7 @@ On Windows, activate the environment with `.venv\\Scripts\\Activate.ps1` in Powe
 | Table 8 | [Classroom feedback](results/08_classroom) | OpenMAIC case outcomes for eight conditions across two model runs |
 | Table 9 | [Programming feedback](results/09_programming) | Registered-output metrics and text evaluation summaries for 80 OpenMAIC instances |
 | Table 10 | [Application outcomes](results/10_applications) | Yuxi and MedAgentSim case scores and paired comparisons |
+| Tables 4 and 9, Section 5.3 | [Robust generation](results/11_robust_generation) | Joint and separate generation with the same candidate priors, on 400 new instances and on the earlier instances |
 | Figure 11 and Section 5.3 | [Prior shift](results/prior_shift) | Simulated prior error and additional analyses of estimated priors |
 
 ## Scope of the release

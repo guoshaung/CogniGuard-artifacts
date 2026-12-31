@@ -1,4 +1,4 @@
-# Results guide for manuscript V16.1
+# Results guide for manuscript V16.2
 
 Each numbered folder corresponds to a table. Values in the primary probability and utility columns are generally on a 0–1 scale. Columns explicitly marked as percentages use 0–100. A blank entry means the value was unavailable or inapplicable. Keep the original denominators and missing values when recomputing estimates.
 
@@ -35,6 +35,12 @@ In Table 2 the compressed CSV contains one record per seed, privacy threshold an
 Table 4 uses held-out estimates on the margin stratum at a privacy threshold of 0.75. This selected stratum has initial attribute guessing probability at most 0.65. The evaluation omits instances with no held-out submissions and uses the reported task-specific counts. Columns `bgT_post`, `bgS_post`, `R_C0.75x3:viol`, `PVR`, `U_ret` and `SSU_viol_task` denote asset guessing, attribute guessing, cap violation, privacy violation, service gain and safe service. Check each violation separately. A trajectory can exceed both limits.
 
 Table 5 uses paired states under the registered model. For EduJoint, each seed has a mean over two threshold settings. The script recomputes the mean differences and the probability mass where only joint synthesis serves a request. The program-based comparisons use 120 constructed instances in each course. Instance numbers are experimental indices.
+
+### Separate generation with several priors
+
+The files in `results/11_robust_generation` support the rows marked robust in Tables 4 and 9 and the comparison in Section 5.3. In `per_instance.csv.gz`, `RSEP`, `RSEL` and `RMIX` denote Separate optimisation, Candidate selection and Within-option mixing with robust constraints. `R-CG-C` is CogniGuard in robust mode, `V41-CG-C` its default mode with the original solver, `ALLX` refusal of every request and `NONE` no protection. The set `formal` contains the 400 new instances of the registered comparison, and `olddesc` the earlier instances, which are descriptive. `SU`, `SSU`, `cap0`, `priv0`, `any0` and `any5` denote utility, safe service, a violation of the recovery cap, of the privacy limit, of either limit, and of either limit by more than 0.05. Service gain is computed from mean utilities relative to `ALLX` and `NONE`. Table 9 weights the assignments equally.
+
+The registered hypothesis on service gain was supported. The hypothesis on safe service was not, and the difference was significant in the opposite direction. `primary.json` holds both tests with Holm correction.
 
 ### Tables 6 and 7
 
