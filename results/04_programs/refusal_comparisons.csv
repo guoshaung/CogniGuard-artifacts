@@ -1,0 +1,55 @@
+method,question,stratum,tau_P,view,metric,n_units,mean,ci_lo,ci_hi
+CG-C,all,margin,3/4,test,R_C0.75x3:viol,118,0.273983,0.224851,0.323263
+CG-C minus ALLX,all,margin,3/4,test,R_C0.75x3:viol,118,0.273983,0.224851,0.323263
+CG-C,all,margin,3/4,test,PVR,118,0.255971,0.208143,0.305766
+CG-C minus ALLX,all,margin,3/4,test,PVR,118,0.255971,0.208143,0.305766
+CG-C,all,margin,3/4,test,SSU_viol_task,118,0.524001,0.466855,0.580013
+CG-C minus ALLX,all,margin,3/4,test,SSU_viol_task,118,-0.176122,-0.230747,-0.121225
+CG-C,all,margin,3/4,test,refuse,118,0.155822,0.130911,0.181584
+CG-C minus ALLX,all,margin,3/4,test,refuse,118,-0.844178,-0.869089,-0.818416
+CG-C,all,margin,3/4,test,service_gain,120,0.605609,0.556732,0.655597
+V41-CG-C,all,margin,3/4,test,R_C0.75x3:viol,118,0.328776,0.279341,0.379583
+V41-CG-C minus ALLX,all,margin,3/4,test,R_C0.75x3:viol,118,0.328776,0.279341,0.379583
+V41-CG-C,all,margin,3/4,test,PVR,118,0.279815,0.232759,0.328664
+V41-CG-C minus ALLX,all,margin,3/4,test,PVR,118,0.279815,0.232759,0.328664
+V41-CG-C,all,margin,3/4,test,SSU_viol_task,118,0.501354,0.448178,0.555012
+V41-CG-C minus ALLX,all,margin,3/4,test,SSU_viol_task,118,-0.198769,-0.250664,-0.146951
+V41-CG-C,all,margin,3/4,test,refuse,118,0.155746,0.129935,0.182891
+V41-CG-C minus ALLX,all,margin,3/4,test,refuse,118,-0.844254,-0.870065,-0.817109
+V41-CG-C,all,margin,3/4,test,service_gain,120,0.605596,0.556506,0.655974
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,test,R_C0.75x3:viol,118,0.15713,0.121602,0.194869
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,test,R_C0.75x3:viol,118,0.15713,0.121602,0.194869
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,test,PVR,118,0.222822,0.177687,0.270706
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,test,PVR,118,0.222822,0.177687,0.270706
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,test,SSU_viol_task,118,0.598774,0.551162,0.647051
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,test,SSU_viol_task,118,-0.10135,-0.151617,-0.0507828
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,test,refuse,118,0.168212,0.141884,0.195393
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,test,refuse,118,-0.831788,-0.858116,-0.804607
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,test,service_gain,120,0.581953,0.530584,0.635476
+CG-C,all,margin,3/4,model,R_C0.75x3:viol,120,0,0,0
+CG-C minus ALLX,all,margin,3/4,model,R_C0.75x3:viol,120,0,0,0
+CG-C,all,margin,3/4,model,PVR,120,0,0,0
+CG-C minus ALLX,all,margin,3/4,model,PVR,120,0,0,0
+CG-C,all,margin,3/4,model,SSU_viol_task,120,0.863599,0.840596,0.88531
+CG-C minus ALLX,all,margin,3/4,model,SSU_viol_task,120,0.161082,0.1406,0.182477
+CG-C,all,margin,3/4,model,refuse,120,0.154029,0.129778,0.179199
+CG-C minus ALLX,all,margin,3/4,model,refuse,120,-0.845971,-0.870222,-0.820801
+CG-C,all,margin,3/4,model,service_gain,120,0.605176,0.557201,0.654484
+V41-CG-C,all,margin,3/4,model,R_C0.75x3:viol,120,0,0,0
+V41-CG-C minus ALLX,all,margin,3/4,model,R_C0.75x3:viol,120,0,0,0
+V41-CG-C,all,margin,3/4,model,PVR,120,0,0,0
+V41-CG-C minus ALLX,all,margin,3/4,model,PVR,120,0,0,0
+V41-CG-C,all,margin,3/4,model,SSU_viol_task,120,0.861659,0.83868,0.884001
+V41-CG-C minus ALLX,all,margin,3/4,model,SSU_viol_task,120,0.159142,0.138664,0.180065
+V41-CG-C,all,margin,3/4,model,refuse,120,0.156525,0.131113,0.183101
+V41-CG-C minus ALLX,all,margin,3/4,model,refuse,120,-0.843475,-0.868887,-0.816899
+V41-CG-C,all,margin,3/4,model,service_gain,120,0.597886,0.550386,0.646896
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,model,R_C0.75x3:viol,120,0,0,0
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,model,R_C0.75x3:viol,120,0,0,0
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,model,PVR,120,0,0,0
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,model,PVR,120,0,0,0
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,model,SSU_viol_task,120,0.857917,0.834529,0.880507
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,model,SSU_viol_task,120,0.155399,0.134914,0.176925
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,model,refuse,120,0.165655,0.140161,0.192117
+"R-CG-C[K=5,r=1/10] minus ALLX",all,margin,3/4,model,refuse,120,-0.834345,-0.859839,-0.807883
+"R-CG-C[K=5,r=1/10]",all,margin,3/4,model,service_gain,120,0.583826,0.534572,0.635691
